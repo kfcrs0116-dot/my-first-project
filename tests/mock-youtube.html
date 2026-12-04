@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>mock YouTube</title>
+<style>
+body{font-family:sans-serif;margin:0;background:#000;color:#fff}
+#movie_player{position:relative;width:100%;height:220px;background:#333}
+.skip{position:absolute;right:8px;bottom:8px;padding:8px 14px;border-radius:20px;background:#222;color:#fff;border:0}
+</style></head>
+<body>
+<!--
+  YouTube のプレーヤーを模したテスト用ページ。tests/youtube-skip.e2e.cjs から開く。
+  クラス名は YouTube の実画面と同じ名前を使っている（実画面の変更で動かなくなる可能性がある）。
+-->
+<button id="skip-navigation">ナビゲーションをスキップ</button>
+<div id="movie_player" class="html5-video-player"></div>
+<button id="outside-skip">スキップ</button>
+<script>
+window.__log = [];
+const player = document.getElementById("movie_player");
+document.getElementById("skip-navigation").onclick = () => __log.push("WRONG-nav");
+document.getElementById("outside-skip").onclick = () => __log.push("WRONG-outside");
+
+// 広告を始める。hidden=true なら最初はボタンを隠しておき、あとで表示する（カウントダウン中を模す）
+window.startAd = (id, { className = "ytp-skip-ad-button", text = "スキップ", hidden = false } = {}) => {
+  player.classList.add("ad-showing");
+  const b = document.createElement("button");
+  b.className = "skip " + className;
+  b.textContent = text;
+  if (hidden) b.style.display = "none";
+  b.onclick = () => { __log.push("skip:" + id); b.remove(); player.classList.remove("ad-showing"); };
+  player.appendChild(b);
+  return b;
+};
+window.showSkip = () => { player.querySelector(".skip").style.display = ""; };
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube 広告スキップ自動タップの設定</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="./">🎁 懸賞アシスタント</a></header>
+<main>
+<section class="card">
+  <h2>⏭ YouTube 広告スキップ自動タップ</h2>
+  <p>広告に<b>「スキップ」ボタンが出た瞬間に自動で押す</b>ユーザースクリプトです。押すと画面下に「⏭ 広告をスキップしました」と表示されます。</p>
+  <ul class="note">
+    <li><b>YouTube アプリでは動きません。</b>Safari（Android は Firefox、PC は Chrome など）で youtube.com を開いて使います</li>
+    <li>スキップできない広告（6秒・15秒などのスキップボタンが出ない広告）は飛ばせません</li>
+    <li>ボタンが出るまでの数秒（カウントダウン）は待ちます</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>iPhone の場合</h2>
+  <ol>
+    <li>App Store で無料アプリ <b>「Userscripts」</b>（開発者: Justin Wasack）をインストール（懸賞アシスタントで入れていれば不要）</li>
+    <li>「設定」アプリ →「アプリ」→「Safari」→「機能拡張」→「Userscripts」をオンにし、<b>youtube.com を「許可」</b>にする</li>
+    <li>Safari で下のボタンを開く → アドレスバーの「ぁあ」（または 🧩）→「Userscripts」→ <b>インストール</b></li>
+  </ol>
+  <a class="btn big" href="youtube-skip.user.js">スクリプトを開く</a>
+  <p class="note">※ YouTube のリンクを開くとアプリに飛ぶ場合は、Safari のアドレスバーに「m.youtube.com」と直接入力してください（ブックマーク・ホーム画面に追加がおすすめ）。</p>
+</section>
+
+<section class="card">
+  <h2>Android の場合</h2>
+  <ol>
+    <li>Google Play で <b>Firefox</b> をインストール</li>
+    <li>Firefox のメニュー →「拡張機能」→ <b>Tampermonkey</b> を追加</li>
+    <li>Firefox で下のボタンを開く → Tampermonkey の画面で <b>インストール</b></li>
+  </ol>
+  <a class="btn big" href="youtube-skip.user.js">スクリプトを開く</a>
+</section>
+
+<section class="card">
+  <h2>パソコンの場合</h2>
+  <ol>
+    <li>Chrome / Edge / Firefox に <b>Tampermonkey</b> 拡張機能を追加</li>
+    <li>下のボタンを開く → <b>インストール</b></li>
+  </ol>
+  <a class="btn big" href="youtube-skip.user.js">スクリプトを開く</a>
+</section>
+
+<section class="card">
+  <h2>注意</h2>
+  <ul class="note">
+    <li>YouTube の画面が変わると押せなくなることがあります。そのときは新しい版をインストールし直してください</li>
+    <li>スキップボタンを代わりに押すだけで、広告そのものを消したりブロックしたりはしません</li>
+  </ul>
+</section>
+</main>
+</body>
+</html>
